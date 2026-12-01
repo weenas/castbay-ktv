@@ -23,6 +23,8 @@ Keep the release keystore backed up privately. Android accepts updates only when
 4. The `Build and publish Android release` workflow builds `:app:assembleRelease`, verifies the APK signature and package ID, then publishes the APK and `.sha256` file as a GitHub Release.
 5. Verify the release asset and checksum. The in-app updater reads the latest release from this repository.
 
+To retry a failed publish without deleting or recreating its tag, run the workflow manually from the Actions tab and provide the existing tag as input.
+
 ## Package name change
 
 The application ID is `com.weenas.ktv`. Android treats this as a different app from the upstream package, so the first install does not inherit the old app's private settings or database. Existing songs in the shared external `MaidongKTV` directory remain available to the new app. The branded app starts at version `1.0.0` with version code `1`.
