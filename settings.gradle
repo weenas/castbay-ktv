@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "麦动"
+rootProject.name = "映湾KTV"
 include ":app"

@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="app/src/main/res/drawable-nodpi/ktv_logo.png" width="140" alt="Maidong KTV Logo">
+  <img src="app/src/main/res/drawable-nodpi/ktv_logo.png" width="140" alt="Yingwan KTV Logo">
 </p>
 
-<h1 align="center">Maidong KTV</h1>
+<h1 align="center">Yingwan KTV</h1>
 
 > **Mirror notice:** Weenas maintains this repository and syncs it weekly from the upstream [`feature/igeba-media` branch](https://gitee.com/yangyachao-X/maidong-ktv). This is not the upstream's official repository. Copyright remains with the original authors; follow the root [LICENSE](./LICENSE). Its non-commercial restriction makes this a public source mirror, not an OSI-approved open-source license.
 
@@ -10,11 +10,11 @@
 
 <p align="center">Remote Control · Song Discovery · Request Queue · Download Management · Stable Playback</p>
 
-## Version 2.1.0
+## Version 1.0.0
 
 Branch: `feature/igeba-media`. The bundled catalog contains 81,801 songs, 4,807 singers, 63 category playlists, and 7 charts. Existing pages, favorites, personal playlists, and singer portraits are retained.
 
-[Releases](https://gitee.com/yangyachao-X/maidong-ktv/releases) · [Chinese documentation](README.md)
+[Releases](https://github.com/weenas/castbay-ktv/releases) · [Release setup](docs/releasing.md) · [Chinese documentation](README.md)
 
 ## Core Features
 
@@ -49,7 +49,7 @@ Branch: `feature/igeba-media`. The bundled catalog contains 81,801 songs, 4,807 
 - Local storage by default, with USB and OpenList as alternative save destinations. USB falls back to local storage when unavailable, unwritable, or short of space.
 - Unified scanning and search across local, USB, and OpenList songs. Numbered downloads resolve titles and singers from the catalog; external files use `Singer-Title.ext` names.
 - USB scanning uses `maidongktv/video/cloud-song` under the selected volume. System-mounted, app-readable removable SD cards also participate in volume discovery.
-- Unified Maidong KTV data storage to avoid conflicts with other applications.
+- Unified app data storage to avoid conflicts with other applications.
 
 ## Settings
 
@@ -65,7 +65,7 @@ Branch: `feature/igeba-media`. The bundled catalog contains 81,801 songs, 4,807 
 - Consistent state and meaning across top, windowed, and full-screen playback controls.
 - Stable focus during list refreshes, paging, tab changes, and song ordering.
 - Focus changes color only and preserves each control's original dimensions, corners, and layout.
-- A consistent circular Maidong logo across the home screen, player, and application information.
+- A consistent circular Yingwan KTV logo across the home screen, player, and application information.
 
 ## Storage And Releases
 
@@ -74,7 +74,7 @@ Branch: `feature/igeba-media`. The bundled catalog contains 81,801 songs, 4,807 
 - Song metadata is bundled in `igeba_catalog.db`; portrait URL mappings are stored separately in `singer_portraits.db`.
 - Personal media snapshots are stored in `personal_media.db`. Only unambiguous title-and-singer matches are mapped during legacy favorites migration.
 - Library reset restores the bundled catalog and clears local download caches; USB files are preserved.
-- Application updates use Gitee Release version tags and APK attachments.
+- Application updates use GitHub Releases. GitHub Actions builds the APK and a SHA-256 checksum for each tagged release.
 - Startup uses the bundled catalog without downloading databases from Gitee. The library update button explicitly checks the iGeba catalog for changes and reports when it is already current.
 
 ## OpenList

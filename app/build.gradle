@@ -9,7 +9,7 @@ kotlin {
 }
 
 android {
-    namespace "com.local.ktv"
+    namespace "com.weenas.ktv"
     compileSdk 35
     ndkVersion "27.0.12077973"
 
@@ -18,7 +18,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.local.ktv"
+        applicationId "com.weenas.ktv"
         minSdk 21
         externalNativeBuild {
             ndkBuild {
@@ -29,21 +29,24 @@ android {
             }
         }
         targetSdk 25
-        versionCode 20
-        versionName "2.1.17"
+        versionCode 1
+        versionName "1.0.0"
 
     }
 
     // 回归媒体保存在应用测试目录，不打包进交付 APK。
 
 
-    // 签名配置:使用已有的 ktv_keystore.jks
+    // Release signing is supplied through environment variables in CI.
     signingConfigs {
         release {
-            storeFile rootProject.file("ktv_keystore.jks")
-            storePassword "123456"
-            keyAlias "ktv"
-            keyPassword "123456"
+            def keystorePath = System.getenv("ANDROID_KEYSTORE_PATH")
+            if (keystorePath) {
+                storeFile file(keystorePath)
+                storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+            }
         }
     }
 

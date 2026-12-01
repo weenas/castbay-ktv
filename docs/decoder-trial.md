@@ -31,7 +31,7 @@
 
 ## 手动验证
 
-1. 安装 `app/build/outputs/apk/debug/app-debug.apk`。该 Debug 包应用 ID 为 `com.local.ktv.qa`，与正式版并存，使用独立数据和授权；需要在试用版配置媒体源或选择 U 盘目录。
+1. 安装 `app/build/outputs/apk/debug/app-debug.apk`。该 Debug 包应用 ID 为 `com.weenas.ktv.qa`，与正式版并存，使用独立数据和授权；需要在试用版配置媒体源或选择 U 盘目录。
 2. 准备不同来源 MKV：常规 H.264 + AAC、HEVC、AC-3 或 DTS 音轨、双音轨原伴唱，以及左右声道原伴唱素材。
 3. 对同一歌曲分别选择系统和兼容解码，确认弹窗中的实际解码器名称，检查画面、声音、首帧、跳转及音画同步。
 4. 在暂停和播放时分别切换解码，确认进度与暂停状态保留；检查小窗与全屏、切页、切歌、重唱。
