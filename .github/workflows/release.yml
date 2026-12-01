@@ -4,6 +4,13 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing version tag to build and publish
+        required: true
+        default: v1.0.0
+        type: string
 
 permissions:
   contents: write
@@ -18,6 +25,8 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -57,7 +66,8 @@ jobs:
         env:
           BUILD_TOOLS_VERSION: "35.0.0"
         run: |
-          version="${GITHUB_REF_NAME#v}"
+          tag="${{ inputs.tag || github.ref_name }}"
+          version="${tag#v}"
           apk="app/build/outputs/apk/release/app-release.apk"
           configured_version=$(sed -n 's/^[[:space:]]*versionName "\([^"]*\)"/\1/p' app/build.gradle | head -1)
           test "$version" = "$configured_version"
@@ -74,6 +84,7 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
           name: 映湾KTV ${{ steps.package.outputs.version }}
           generate_release_notes: true
           files: |
