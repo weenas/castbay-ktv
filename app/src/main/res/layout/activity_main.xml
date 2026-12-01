@@ -30,7 +30,7 @@
             android:id="@+id/text_logo"
             android:layout_width="44dp"
             android:layout_height="44dp"
-            android:contentDescription="麦动"
+            android:contentDescription="映湾KTV"
             android:scaleType="fitCenter"
             android:src="@drawable/ktv_logo" />
 
@@ -40,7 +40,7 @@
             android:layout_height="44dp"
             android:layout_marginStart="8dp"
             android:gravity="center_vertical"
-            android:text="麦动"
+            android:text="映湾KTV"
             android:textColor="#FFFFFFFF"
             android:textSize="22sp"
             android:textStyle="bold" />
@@ -294,7 +294,7 @@
                     android:foregroundGravity="fill"
                     android:layout_marginBottom="4dp">
 
-                    <com.local.ktv.player.KtvVideoView
+                    <com.weenas.ktv.player.KtvVideoView
                         android:id="@+id/video_background"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent" />
@@ -521,7 +521,7 @@
                         android:paddingStart="6dp"
                         android:paddingEnd="6dp"
                         android:background="@drawable/bg_left_header">
-                        <com.local.ktv.LoopingStatusTextView
+                        <com.weenas.ktv.LoopingStatusTextView
                             android:id="@+id/text_current_song_tip"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -591,7 +591,7 @@
                             android:layout_width="0dp"
                             android:layout_height="0dp"
                             android:visibility="gone"
-                            android:text="麦动"
+                            android:text="映湾KTV"
                             android:textColor="#FFFFD56B"
                             android:textSize="14sp"
                             android:textStyle="bold" />
@@ -727,12 +727,12 @@
                     android:foreground="@drawable/bg_player_focus"
                     android:foregroundGravity="fill">
 
-                    <com.local.ktv.player.KtvVideoView
+                    <com.weenas.ktv.player.KtvVideoView
                         android:id="@+id/home_video_background"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent" />
 
-                    <com.local.ktv.LoopingStatusTextView
+                    <com.weenas.ktv.LoopingStatusTextView
                         android:id="@+id/home_player_song_title"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"

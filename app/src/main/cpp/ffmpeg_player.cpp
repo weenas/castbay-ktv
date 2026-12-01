@@ -450,29 +450,29 @@ Player* ptr(jlong value) { return reinterpret_cast<Player*>(value); }
 extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* javaVm, void*) {
     vm = javaVm; av_log_set_level(AV_LOG_ERROR); return JNI_VERSION_1_6;
 }
-extern "C" JNIEXPORT jlong JNICALL Java_com_local_ktv_player_NativeFfmpegSession_nativeCreate(JNIEnv* e, jobject self, jboolean audioOnly) {
+extern "C" JNIEXPORT jlong JNICALL Java_com_weenas_ktv_player_NativeFfmpegSession_nativeCreate(JNIEnv* e, jobject self, jboolean audioOnly) {
     return reinterpret_cast<jlong>(new Player(e, self, audioOnly));
 }
-extern "C" JNIEXPORT void JNICALL Java_com_local_ktv_player_NativeFfmpegSession_nativeOpen(JNIEnv* e, jobject, jlong handle, jstring source, jint fd, jlong start, jlong length, jstring caFile) {
+extern "C" JNIEXPORT void JNICALL Java_com_weenas_ktv_player_NativeFfmpegSession_nativeOpen(JNIEnv* e, jobject, jlong handle, jstring source, jint fd, jlong start, jlong length, jstring caFile) {
     const char* url = e->GetStringUTFChars(source, nullptr);
     std::string copy(url); e->ReleaseStringUTFChars(source, url);
     const char* ca = e->GetStringUTFChars(caFile, nullptr);
     std::string caCopy(ca); e->ReleaseStringUTFChars(caFile, ca);
     ptr(handle)->open(copy, fd, start, length, caCopy);
 }
-extern "C" JNIEXPORT void JNICALL Java_com_local_ktv_player_NativeFfmpegSession_nativePlay(JNIEnv*, jobject, jlong handle, jboolean play) { ptr(handle)->playing = play; ptr(handle)->wake(); }
-extern "C" JNIEXPORT void JNICALL Java_com_local_ktv_player_NativeFfmpegSession_nativeSeek(JNIEnv*, jobject, jlong handle, jlong target, jint audio) { ptr(handle)->requestSeek(target, audio); }
-extern "C" JNIEXPORT void JNICALL Java_com_local_ktv_player_NativeFfmpegSession_nativePitch(JNIEnv*, jobject, jlong handle, jint step) { ptr(handle)->pitch = std::clamp<int>(step, -5, 5); }
-extern "C" JNIEXPORT void JNICALL Java_com_local_ktv_player_NativeFfmpegSession_nativeSurface(JNIEnv* e, jobject, jlong handle, jobject surface) {
+extern "C" JNIEXPORT void JNICALL Java_com_weenas_ktv_player_NativeFfmpegSession_nativePlay(JNIEnv*, jobject, jlong handle, jboolean play) { ptr(handle)->playing = play; ptr(handle)->wake(); }
+extern "C" JNIEXPORT void JNICALL Java_com_weenas_ktv_player_NativeFfmpegSession_nativeSeek(JNIEnv*, jobject, jlong handle, jlong target, jint audio) { ptr(handle)->requestSeek(target, audio); }
+extern "C" JNIEXPORT void JNICALL Java_com_weenas_ktv_player_NativeFfmpegSession_nativePitch(JNIEnv*, jobject, jlong handle, jint step) { ptr(handle)->pitch = std::clamp<int>(step, -5, 5); }
+extern "C" JNIEXPORT void JNICALL Java_com_weenas_ktv_player_NativeFfmpegSession_nativeSurface(JNIEnv* e, jobject, jlong handle, jobject surface) {
     auto p = ptr(handle); std::lock_guard<std::mutex> lock(p->surfaceMutex);
     if (p->window) ANativeWindow_release(p->window);
     p->window = surface ? ANativeWindow_fromSurface(e, surface) : nullptr;
 }
-extern "C" JNIEXPORT void JNICALL Java_com_local_ktv_player_NativeFfmpegSession_nativeStop(JNIEnv*, jobject, jlong handle) { ptr(handle)->cancel(); }
-extern "C" JNIEXPORT void JNICALL Java_com_local_ktv_player_NativeFfmpegSession_nativeRelease(JNIEnv*, jobject, jlong handle) { delete ptr(handle); }
+extern "C" JNIEXPORT void JNICALL Java_com_weenas_ktv_player_NativeFfmpegSession_nativeStop(JNIEnv*, jobject, jlong handle) { ptr(handle)->cancel(); }
+extern "C" JNIEXPORT void JNICALL Java_com_weenas_ktv_player_NativeFfmpegSession_nativeRelease(JNIEnv*, jobject, jlong handle) { delete ptr(handle); }
 
 // Debug harness: decode every audio/video packet using the exact APK libraries, including EOF drain.
-extern "C" JNIEXPORT jstring JNICALL Java_com_local_ktv_FfmpegValidation_checkFile(JNIEnv* e, jobject, jstring path) {
+extern "C" JNIEXPORT jstring JNICALL Java_com_weenas_ktv_FfmpegValidation_checkFile(JNIEnv* e, jobject, jstring path) {
     const char* raw = e->GetStringUTFChars(path, nullptr);
     std::string file(raw); e->ReleaseStringUTFChars(path, raw);
     AVFormatContext* format = nullptr;
