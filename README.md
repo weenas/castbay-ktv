@@ -4,6 +4,8 @@
 
 <h1 align="center">麦动 KTV</h1>
 
+> **镜像说明：** 本仓库由 Weenas 维护，每周从 [Gitee 上游](https://gitee.com/yangyachao-X/maidong-ktv) 的 `feature/igeba-media` 分支同步，非上游官方仓库。代码及项目资产版权归原作者所有，请遵守根目录 [LICENSE](./LICENSE)。该许可限制商业/营利用途，因此这是公开源码镜像，不属于 OSI 认可的开源授权。
+
 <p align="center">面向 Android TV 横屏点歌设备的本地 KTV 应用</p>
 
 <p align="center">遥控器操作 · 歌曲检索 · 点播队列 · 下载管理 · 网盘播放</p>

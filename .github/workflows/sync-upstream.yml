@@ -1,0 +1,31 @@
+name: Sync Gitee upstream
+
+on:
+  schedule:
+    - cron: "0 2 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-gitee-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out mirror
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Merge upstream default branch
+        run: |
+          git remote add upstream https://gitee.com/yangyachao-X/maidong-ktv.git
+          git fetch --no-tags upstream feature/igeba-media
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git merge --no-edit --no-ff upstream/feature/igeba-media
+          git push origin HEAD:main

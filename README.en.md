@@ -4,6 +4,8 @@
 
 <h1 align="center">Maidong KTV</h1>
 
+> **Mirror notice:** Weenas maintains this repository and syncs it weekly from the upstream [`feature/igeba-media` branch](https://gitee.com/yangyachao-X/maidong-ktv). This is not the upstream's official repository. Copyright remains with the original authors; follow the root [LICENSE](./LICENSE). Its non-commercial restriction makes this a public source mirror, not an OSI-approved open-source license.
+
 <p align="center">A local karaoke application for Android TV and landscape song-selection devices</p>
 
 <p align="center">Remote Control · Song Discovery · Request Queue · Download Management · Stable Playback</p>
